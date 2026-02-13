@@ -1,0 +1,60 @@
+---
+import { TEXTS } from '../scripts/config';
+/**
+ * Success screen — Restaurant reservation receipt.
+ * Styled as a paper receipt for "La Vista" at JW Marriott.
+ */
+---
+<div id="success-screen" role="alert" aria-label="Reserva confirmada">
+  <div class="receipt">
+    <div class="receipt-edge-top"></div>
+
+    <!-- Header -->
+    <div class="receipt-header">
+      <div class="receipt-logo">JW Marriott</div>
+      <h1 class="receipt-restaurant">La Vista</h1>
+      <div class="receipt-tagline">Restaurante &amp; Lounge</div>
+    </div>
+
+    <div class="receipt-divider">✦ ✦ ✦</div>
+
+    <!-- Confirmation -->
+    <h2 class="receipt-title">{TEXTS.successTitle}</h2>
+
+    <!-- Details -->
+    <div class="receipt-details">
+      <div class="receipt-row">
+        <span class="receipt-label">Fecha</span>
+        <span class="receipt-value">14 de Febrero, 2026</span>
+      </div>
+      <div class="receipt-row">
+        <span class="receipt-label">Hora</span>
+        <span class="receipt-value">8:00 PM</span>
+      </div>
+      <div class="receipt-row">
+        <span class="receipt-label">Mesa para</span>
+        <span class="receipt-value">2 personas</span>
+      </div>
+      <div class="receipt-row">
+        <span class="receipt-label">Reservado por</span>
+        <span class="receipt-value">Lucio ❤️</span>
+      </div>
+    </div>
+
+    <div class="receipt-divider-dashed"></div>
+
+    <!-- Love note -->
+    <p class="receipt-love-note">{TEXTS.successSubtitle}</p>
+
+    <!-- Barcode decoration -->
+    <div class="receipt-barcode" aria-hidden="true">
+      <div></div><div></div><div></div><div></div><div></div>
+      <div></div><div></div><div></div><div></div><div></div>
+      <div></div><div></div><div></div><div></div><div></div>
+      <div></div><div></div><div></div><div></div><div></div>
+    </div>
+    <div class="receipt-code">LOVE-0214-2026</div>
+
+    <div class="receipt-edge-bottom"></div>
+  </div>
+</div>

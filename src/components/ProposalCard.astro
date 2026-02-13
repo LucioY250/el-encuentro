@@ -1,0 +1,25 @@
+---
+import { TEXTS } from '../scripts/config';
+/**
+ * Proposal card — Glassmorphism card with the Valentine's question.
+ * "Yes" button has heartbeat animation.
+ * "No" button slides away on hover/touch.
+ */
+---
+<div id="proposal-overlay" role="dialog" aria-modal="true" aria-label="Propuesta de San Valentín">
+  <div class="proposal-card fortune-paper">
+    <div class="fortune-edge-top"></div>
+    <div class="proposal-heart" aria-hidden="true">💖</div>
+    <h2 class="proposal-title">{TEXTS.proposal}</h2>
+    <div class="proposal-buttons">
+      <button class="yes-btn" id="yes-btn" autofocus aria-label="Aceptar ser mi San Valentín">
+        {TEXTS.yesButton}
+      </button>
+      <button class="no-btn" id="no-btn" aria-label="Rechazar (pero no podrás)">
+        {TEXTS.noButton}
+      </button>
+    </div>
+    <div class="fortune-numbers" aria-hidden="true">14 02 143</div>
+    <div class="fortune-edge-bottom"></div>
+  </div>
+</div>

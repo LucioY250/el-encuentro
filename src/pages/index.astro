@@ -1,0 +1,48 @@
+---
+/**
+ * EL ENCUENTRO — Valentine's Day Interactive Experience
+ *
+ * Architecture:
+ *   State Machine: IDLE → ACT1_DAWN → ACT2_SEARCH → ACT3_FINDING → ACT4_PROPOSAL → INTERACTION → SUCCESS
+ *   Rendering: Canvas (background/particles) + DOM/SVG (characters/UI)
+ *   Layering: z0 (scene canvas) → z10 (characters) → z20 (text) → z50 (start) → z60 (proposal) → z70 (success) → z100 (fx canvas)
+ */
+import Layout from '../layouts/Layout.astro';
+import StartScreen from '../components/StartScreen.astro';
+import Stage from '../components/Stage.astro';
+import NarrativeOverlay from '../components/NarrativeOverlay.astro';
+import ProposalCard from '../components/ProposalCard.astro';
+import SuccessScreen from '../components/SuccessScreen.astro';
+---
+
+<Layout title="El Encuentro 💖">
+  <!-- Layer 0: Scene canvas (sky, ground, trees, clouds, petals) -->
+  <canvas id="scene-canvas" aria-hidden="true"></canvas>
+
+  <!-- Layer 10: Characters (SVG/DOM) -->
+  <Stage />
+
+  <!-- Layer 20: Narrative text overlay -->
+  <NarrativeOverlay />
+
+  <!-- Layer 50: Start screen (IDLE state) -->
+  <StartScreen />
+
+  <!-- Layer 60: Proposal card (INTERACTION state) -->
+  <ProposalCard />
+
+  <!-- Layer 70: Success screen -->
+  <SuccessScreen />
+
+  <!-- Layer 100: FX canvas (confetti, sparkles — pointer-events:none) -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- YouTube background music player (hidden) -->
+  <div id="yt-player" style="position:fixed;top:-9999px;left:-9999px;width:1px;height:1px;"></div>
+  <script is:inline src="https://www.youtube.com/iframe_api"></script>
+
+  <!-- Client-side app bootstrap -->
+  <script>
+    import '../scripts/app';
+  </script>
+</Layout>
